@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Invitation</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(#5f4bb6, #a78bfa, #e9d5ff);
+    overflow-x: hidden;
+}
+
+/* Sections */
+.section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: 1s ease;
+}
+
+.section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Card */
+.card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    padding: 45px 35px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    max-width: 460px;
+}
+
+/* Titles */
+h1 {
+    color: #5b21b6;
+    margin-bottom: 15px;
+    font-size: clamp(1.8rem, 5vw, 2.2rem);
+}
+
+/* Text */
+p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #374151;
+}
+
+.buttons {
+    position: relative;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+/* YES Button */
+.yes {
+    padding: 13px 35px;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #c084fc, #7c3aed);
+    color: white;
+    box-shadow: 0 0 20px rgba(192,132,252,0.7);
+    transition: 0.3s;
+}
+
+.yes:hover {
+    transform: scale(1.1);
+}
+
+/* NO button starts beside YES */
+.no {
+    position: relative;
+    padding: 13px 25px;
+    border-radius: 30px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    background: #ede9fe;
+    color: #5b21b6;
+    transition: 0.2s;
+}
+
+/* Details */
+#details {
+    display: none;
+    margin-top: 20px;
+    background: #f3e8ff;
+    padding: 15px;
+    border-radius: 15px;
+    color: #4c1d95;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Stars */
+.star {
+    position: fixed;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+    z-index: -1;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SECTION 1 -->
+<div class="section">
+    <div class="card">
+        <h1>Hi Adi 💜</h1>
+        <p>Scroll down... I made something special for you.</p>
+    </div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section">
+    <div class="card">
+        <h1>You Are My Happiness</h1>
+        <p>
+            Every moment with you feels magical.  
+            You make my world brighter and my heart calmer.
+        </p>
+    </div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section">
+    <div class="card">
+        <h1>I Have Something To Ask...</h1>
+        <p>Can I spend Valentine’s Day with you? 💜</p>
+    </div>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section">
+    <div class="card">
+        <h1>Will You Be My Valentine?</h1>
+
+        <div class="buttons">
+            <button class="yes" onclick="showDetails()">Yes 💕</button>
+            <button class="no" id="noBtn"
+                onmouseover="moveButton()"
+                ontouchstart="moveButton()">No 😢</button>
+        </div>
+
+        <div id="details">
+            <p>📅 February 14, 2026</p>
+            <p>⏰ 7:00 PM</p>
+            <p>📍 Ever Gosteco Mall - Kenny's Roger</p>
+        </div>
+    </div>
+</div>
+
+<script>
+
+/* Scroll Reveal */
+const sections = document.querySelectorAll(".section");
+
+window.addEventListener("scroll", () => {
+    sections.forEach(section => {
+        const top = section.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) {
+            section.classList.add("show");
+        }
+    });
+});
+
+/* Show Details */
+function showDetails() {
+    document.getElementById("details").style.display = "block";
+    document.getElementById("noBtn").style.display = "none";
+}
+
+/* Escaping No Button + Changing Text */
+const noTexts = [
+    "Sure ka?",
+    "Think again 😏",
+    "Last chance...",
+    "Yes nalang please 🥺"
+];
+
+let textIndex = 0;
+
+function moveButton() {
+    const btn = document.getElementById("noBtn");
+    const container = btn.parentElement;
+
+    const maxX = container.clientWidth - btn.offsetWidth;
+    const maxY = container.clientHeight - btn.offsetHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    btn.style.left = randomX + "px";
+    btn.style.top = randomY + "px";
+
+    // Change text progressively
+    btn.innerText = noTexts[textIndex];
+    textIndex = (textIndex + 1) % noTexts.length;
+}
+
+/* Stars Background */
+for(let i=0;i<70;i++){
+    let star = document.createElement("div");
+    star.className = "star";
+    star.style.top = Math.random()*100+"vh";
+    star.style.left = Math.random()*100+"vw";
+    star.style.animationDuration = (Math.random()*2+1)+"s";
+    document.body.appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
